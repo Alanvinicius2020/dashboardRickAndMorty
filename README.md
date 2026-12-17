@@ -1,16 +1,87 @@
-# React + Vite
+# Dashboard Rick and Morty
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Aluno:** Alan Vinícius  
+**Matrícula:** 01866110  
+**Disciplina:** Desenvolvimento Frontend
 
-Currently, two official plugins are available:
+## Sobre o projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O Dashboard Rick and Morty é uma aplicação web desenvolvida com React e JavaScript, que utiliza a API oficial de Rick and Morty para consultar e apresentar informações sobre personagens e episódios da série.
 
-## React Compiler
+O objetivo do projeto é praticar o desenvolvimento frontend, o consumo de APIs externas, a organização de componentes e a apresentação dinâmica de dados.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias utilizadas
 
-## Expanding the ESLint configuration
+- React 19.3.1
+- React DOM 19.3.1
+- JavaScript
+- Vite 8.4.3
+- CSS
+- Fetch API
+- Git e GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Requisitos
+
+Para executar o projeto, é necessário ter:
+
+- Node.js compatível com a versão do Vite utilizada.
+- npm.
+- Conexão com a internet para acessar a API.
+
+## Como instalar e executar
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/Alanvinicius2020/dashboardRickAndMorty.git
+```
+
+Entre na pasta:
+
+```bash
+cd dashboardRickAndMorty
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Inicie o projeto:
+
+```bash
+npm run dev
+```
+
+O Vite informará o endereço local para acessar a aplicação, normalmente:
+
+```text
+http://localhost:5173
+```
+
+Para gerar a versão de produção:
+
+```bash
+npm run build
+```
+
+## API utilizada
+
+O projeto utiliza a API oficial Rick and Morty:
+
+https://rickandmortyapi.com/documentation
+
+## Links do projeto
+
+**Repositório GitHub:**
+
+https://github.com/Alanvinicius2020/dashboardRickAndMorty
+
+**Aplicação publicada:**
+
+https://dashboard-rick-and-morty.vercel.app/
+
+## Licença
+
+Este projeto está disponibilizado sob a licença MIT. Consulte o arquivo LICENSE para mais informações.
