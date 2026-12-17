@@ -1,3 +1,4 @@
+
 import "../App.css";
 import { useEffect, useState } from "react";
 import { buscarEpisodios } from "../services/api";
@@ -8,19 +9,27 @@ function Episodes() {
   const [totalPaginas, setTotalPaginas] = useState(1);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
-const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useState("");
+
   useEffect(() => {
     async function carregarEpisodios() {
       setCarregando(true);
       setErro("");
 
       try {
-        const dados = await buscarEpisodios(pagina, {
-  name: busca
-});
-        setEpisodios(dados.results);
+        const termo = busca.trim();
+
+        const filtros = termo.match(/^S\d{1,2}E\d{1,2}$/i)
+          ? { episode: termo.toUpperCase() }
+          : { name: termo };
+
+        const dados = await buscarEpisodios(pagina, filtros);
+
+        setEpisodios(dados.results || []);
         setTotalPaginas(dados.info.pages);
       } catch (error) {
+        setEpisodios([]);
+        setTotalPaginas(1);
         setErro("Não foi possível carregar os episódios.");
       } finally {
         setCarregando(false);
@@ -28,48 +37,66 @@ const [busca, setBusca] = useState("");
     }
 
     carregarEpisodios();
- }, [pagina, busca]);
+  }, [pagina, busca]);
+
   return (
     <main>
-      <h1>Episódios de Rick and Morty</h1>
-<input
-  type="text"
-  placeholder="Buscar episódio pelo nome..."
-  value={busca}
-  onChange={(e) => {
-    setBusca(e.target.value);
-    setPagina(1);
-  }}
-/>
+      <h2>Episódios de Rick and Morty</h2>
+
+      <input
+        type="text"
+        placeholder="Buscar por nome ou código (S01E01)..."
+        value={busca}
+        onChange={(e) => {
+          setBusca(e.target.value);
+          setPagina(1);
+        }}
+      />
+
       {carregando && <p>Carregando episódios...</p>}
+
       {erro && <p>{erro}</p>}
-{!carregando && !erro && episodios.length === 0 && (
-  <p>Nenhum episódio encontrado.</p>
-)}
-      {episodios.map((episodio) => (
-        <article key={episodio.id}>
-          <h2>{episodio.name}</h2>
-          <p>Código: {episodio.episode}</p>
-          <p>Data de exibição: {episodio.air_date}</p>
-          <p>Temporada: {episodio.episode.substring(1, 3)}</p>
-        </article>
-      ))}
 
-      <button
-        onClick={() => setPagina(pagina - 1)}
-        disabled={pagina === 1}
-      >
-        Página anterior
-      </button>
+      {!carregando && !erro && episodios.length === 0 && (
+        <p>Nenhum episódio encontrado.</p>
+      )}
 
-      <span> Página {pagina} de {totalPaginas} </span>
+      {!carregando && !erro && episodios.map((episodio) => {
+        const temporada = episodio.episode.substring(1, 3);
+        const numero = episodio.episode.substring(4, 6);
 
-      <button
-        onClick={() => setPagina(pagina + 1)}
-        disabled={pagina === totalPaginas}
-      >
-        Próxima página
-      </button>
+        return (
+          <article key={episodio.id}>
+            <h3>{episodio.name}</h3>
+            <p>Código: {episodio.episode}</p>
+            <p>Temporada: {Number(temporada)}</p>
+            <p>Número do episódio: {Number(numero)}</p>
+            <p>Data de exibição: {episodio.air_date}</p>
+          </article>
+        );
+      })}
+
+      {!carregando && !erro && episodios.length > 0 && (
+        <div>
+          <button
+            onClick={() => setPagina(pagina - 1)}
+            disabled={pagina === 1}
+          >
+            Página anterior
+          </button>
+
+          <span>
+            Página {pagina} de {totalPaginas}
+          </span>
+
+          <button
+            onClick={() => setPagina(pagina + 1)}
+            disabled={pagina === totalPaginas}
+          >
+            Próxima página
+          </button>
+        </div>
+      )}
     </main>
   );
 }

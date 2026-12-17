@@ -1,12 +1,19 @@
+
+import "./App.css";
 import { useEffect, useState } from "react";
 import { buscarPersonagens } from "./services/api";
 import Episodes from "./pages/Episodes.jsx";
+
 function App() {
   const [busca, setBusca] = useState("");
-const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("");
+  const [especie, setEspecie] = useState("");
+  const [genero, setGenero] = useState("");
+
   const [personagens, setPersonagens] = useState([]);
   const [pagina, setPagina] = useState(1);
   const [totalPaginas, setTotalPaginas] = useState(1);
+
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [tela, setTela] = useState("personagens");
@@ -20,12 +27,17 @@ const [status, setStatus] = useState("");
 
       try {
         const dados = await buscarPersonagens(pagina, {
-  name: busca,
-  status: status
-});
-        setPersonagens(dados.results);
+          name: busca,
+          status: status,
+          species: especie,
+          gender: genero
+        });
+
+        setPersonagens(dados.results || []);
         setTotalPaginas(dados.info.pages);
       } catch (error) {
+        setPersonagens([]);
+        setTotalPaginas(1);
         setErro("Não foi possível carregar os personagens.");
       } finally {
         setCarregando(false);
@@ -33,7 +45,16 @@ const [status, setStatus] = useState("");
     }
 
     carregarPersonagens();
-  }, [pagina, tela, busca, status]);
+  }, [pagina, tela, busca, status, especie, genero]);
+
+  function limparFiltros() {
+    setBusca("");
+    setStatus("");
+    setEspecie("");
+    setGenero("");
+    setPagina(1);
+  }
+
   return (
     <div>
       <h1>Rick and Morty Dashboard</h1>
@@ -51,66 +72,114 @@ const [status, setStatus] = useState("");
       {tela === "personagens" ? (
         <main>
           <h2>Personagens</h2>
-<div>
-  <input
-    type="text"
-    placeholder="Buscar personagem pelo nome..."
-    value={busca}
-    onChange={(e) => {
-      setBusca(e.target.value);
-      setPagina(1);
-    }}
-  />
-
-  <select
-    value={status}
-    onChange={(e) => {
-      setStatus(e.target.value);
-      setPagina(1);
-    }}
-  >
-    <option value="">Todos os status</option>
-    <option value="alive">Vivo</option>
-    <option value="dead">Morto</option>
-    <option value="unknown">Desconhecido</option>
-  </select>
-</div>
-          {carregando && <p>Carregando personagens...</p>}
-          {erro && <p>{erro}</p>}
 
           <div>
-            {personagens.map((personagem) => (
-              <article key={personagem.id}>
-                <img
-                  src={personagem.image}
-                  alt={personagem.name}
-                  width="150"
-                />
-                <h3>{personagem.name}</h3>
-                <p>Status: {personagem.status}</p>
-                <p>Espécie: {personagem.species}</p>
-                <p>Gênero: {personagem.gender}</p>
-                <p>Origem: {personagem.origin.name}</p>
-                <p>Localização: {personagem.location.name}</p>
-              </article>
-            ))}
+            <input
+              type="text"
+              placeholder="Buscar personagem pelo nome..."
+              value={busca}
+              onChange={(e) => {
+                setBusca(e.target.value);
+                setPagina(1);
+              }}
+            />
+
+            <select
+              value={status}
+              onChange={(e) => {
+                setStatus(e.target.value);
+                setPagina(1);
+              }}
+            >
+              <option value="">Todos os status</option>
+              <option value="alive">Vivo</option>
+              <option value="dead">Morto</option>
+              <option value="unknown">Desconhecido</option>
+            </select>
+
+            <select
+              value={especie}
+              onChange={(e) => {
+                setEspecie(e.target.value);
+                setPagina(1);
+              }}
+            >
+              <option value="">Todas as espécies</option>
+              <option value="Human">Humano</option>
+              <option value="Alien">Alienígena</option>
+              <option value="Humanoid">Humanoide</option>
+              <option value="Robot">Robô</option>
+              <option value="Animal">Animal</option>
+            </select>
+
+            <select
+              value={genero}
+              onChange={(e) => {
+                setGenero(e.target.value);
+                setPagina(1);
+              }}
+            >
+              <option value="">Todos os gêneros</option>
+              <option value="Female">Feminino</option>
+              <option value="Male">Masculino</option>
+              <option value="Genderless">Sem gênero</option>
+              <option value="unknown">Desconhecido</option>
+            </select>
+
+            <button onClick={limparFiltros}>
+              Limpar filtros
+            </button>
           </div>
 
-          <button
-            onClick={() => setPagina(pagina - 1)}
-            disabled={pagina === 1}
-          >
-            Página anterior
-          </button>
+          {carregando && <p>Carregando personagens...</p>}
 
-          <span> Página {pagina} de {totalPaginas} </span>
+          {erro && <p>{erro}</p>}
 
-          <button
-            onClick={() => setPagina(pagina + 1)}
-            disabled={pagina === totalPaginas}
-          >
-            Próxima página
-          </button>
+          {!carregando && !erro && personagens.length === 0 && (
+            <p>Nenhum personagem encontrado.</p>
+          )}
+
+          {!carregando && !erro && (
+            <div>
+              {personagens.map((personagem) => (
+                <article key={personagem.id}>
+                  <img
+                    src={personagem.image}
+                    alt={personagem.name}
+                  />
+
+                  <h3>{personagem.name}</h3>
+                  <p>Status: {personagem.status}</p>
+                  <p>Espécie: {personagem.species}</p>
+                  <p>Gênero: {personagem.gender}</p>
+                  <p>Origem: {personagem.origin.name}</p>
+                  <p>Localização: {personagem.location.name}</p>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {!carregando && !erro && personagens.length > 0 && (
+            <div>
+              <button
+                onClick={() => setPagina(pagina - 1)}
+                disabled={pagina === 1}
+              >
+                Página anterior
+              </button>
+
+              <span>
+                Página {pagina} de {totalPaginas}
+              </span>
+
+              <button
+                onClick={() => setPagina(pagina + 1)}
+                disabled={pagina === totalPaginas}
+              >
+                Próxima página
+              </button>
+            </div>
+          )}
         </main>
       ) : (
         <Episodes />

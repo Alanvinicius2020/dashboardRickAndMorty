@@ -9,6 +9,7 @@ body {
   background: #101820;
   color: #ffffff;
   font-family: Arial, sans-serif;
+  line-height: 1.5;
 }
 
 #root {
@@ -18,13 +19,15 @@ body {
 
 h1 {
   text-align: center;
-  padding: 25px;
+  padding: 25px 15px;
   color: #97ce4c;
+  font-size: 2rem;
 }
 
 h2 {
   color: #97ce4c;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
+  text-align: center;
 }
 
 nav {
@@ -32,6 +35,7 @@ nav {
   justify-content: center;
   gap: 15px;
   margin: 10px 0 30px;
+  flex-wrap: wrap;
 }
 
 button {
@@ -43,15 +47,18 @@ button {
   cursor: pointer;
   font-weight: bold;
   margin: 8px;
+  transition: 0.2s;
 }
 
 button:hover {
   background: #75a832;
+  transform: translateY(-2px);
 }
 
 button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+  transform: none;
 }
 
 input,
@@ -62,6 +69,14 @@ select {
   border-radius: 8px;
   background: #1b2935;
   color: white;
+  outline: none;
+  min-width: 180px;
+}
+
+input:focus,
+select:focus {
+  border-color: #b5f36a;
+  box-shadow: 0 0 5px #97ce4c;
 }
 
 main {
@@ -78,10 +93,16 @@ main > div {
 
 article {
   background: #1b2935;
-  padding: 15px;
+  padding: 18px;
   border-radius: 12px;
   border: 1px solid #334655;
   margin: 10px 0;
+  transition: 0.2s;
+}
+
+article:hover {
+  border-color: #97ce4c;
+  transform: translateY(-3px);
 }
 
 article img {
@@ -104,16 +125,41 @@ article p {
 }
 
 @media (max-width: 600px) {
+  h1 {
+    font-size: 1.5rem;
+    padding: 20px 10px;
+  }
+
   nav {
     flex-direction: column;
     padding: 0 20px;
+    gap: 5px;
   }
 
   nav button {
     width: 100%;
+    margin: 4px 0;
   }
 
   main {
     padding: 12px;
+  }
+
+  main > div {
+    grid-template-columns: 1fr;
+  }
+
+  input,
+  select {
+    width: 100%;
+    margin: 6px 0;
+  }
+
+  button {
+    max-width: 100%;
+  }
+
+  article img {
+    max-width: 100%;
   }
 }
